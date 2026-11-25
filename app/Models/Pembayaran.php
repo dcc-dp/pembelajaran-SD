@@ -18,11 +18,19 @@ class Pembayaran extends Model
         'tanggal_pembayaran',
         'bukti_pembayaran',
         'status',
+
+        // Midtrans
+        'order_id',
+        'snap_token',
+        'transaction_id',
+        'payment_type',
+        'paid_at',
     ];
 
     protected $casts = [
         'jumlah' => 'decimal:2',
         'tanggal_pembayaran' => 'datetime',
+        'paid_at' => 'datetime',
     ];
 
     public const STATUS_MENUNGGU = 'menunggu';
