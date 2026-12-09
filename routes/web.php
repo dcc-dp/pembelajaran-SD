@@ -63,6 +63,9 @@ Route::get('/dashboard', DashboardController::class)
 // HALAMAN GURU
 // ==========================================
 
+Route::post('/midtrans/callback', [GuruLanggananController::class, 'callback'])
+    ->name('midtrans.callback');
+
 Route::middleware(['auth'])
     ->prefix('guru')
     ->name('guru.')
@@ -85,6 +88,9 @@ Route::middleware(['auth'])
 
         Route::post('/langganan', [GuruLanggananController::class, 'store'])
             ->name('langganan.store');
+
+        Route::get('/langganan/{pembayaran}/check-status', [GuruLanggananController::class, 'checkStatus'])
+            ->name('langganan.check-status');
     });
 
 

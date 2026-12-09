@@ -2,216 +2,360 @@
 
 @section('title', 'Repository Pembelajaran')
 
+@push('styles')
+<style>
+    /* ==========================================================================
+       Repository Pembelajaran — Clean Layout with Vibrant Thematic Colors
+       ========================================================================== */
+    .repo-tabs {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        border-bottom: 1px solid #e5e7eb;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .repo-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .repo-tab-link {
+        position: relative;
+        padding: 0.65rem 0.1rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #6b7280;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color 0.15s ease;
+    }
+
+    .repo-tab-link:hover {
+        color: #111827;
+    }
+
+    .repo-tab-link.active {
+        color: #b72b22;
+    }
+
+    .repo-tab-link.active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: #b72b22;
+        border-radius: 2px 2px 0 0;
+    }
+
+    .repo-filter-input,
+    .repo-filter-select {
+        background-color: #ffffff;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 0.86rem;
+        color: #111827;
+        height: 40px;
+    }
+
+    .repo-filter-input:focus,
+    .repo-filter-select:focus {
+        border-color: #b72b22;
+        box-shadow: 0 0 0 3px rgba(183, 43, 34, 0.1);
+    }
+
+    .repo-pill-list {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .repo-pill-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.4rem 0.95rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #374151;
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        text-decoration: none;
+        transition: all 0.15s ease;
+    }
+
+    .repo-pill-btn:hover {
+        border-color: #9ca3af;
+        color: #111827;
+        background: #f9fafb;
+    }
+
+    .repo-pill-btn.active {
+        background: #b72b22;
+        border-color: #b72b22;
+        color: #ffffff;
+    }
+
+    /* Clean Card keeping colorful covers */
+    .repo-item-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .repo-item-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    .repo-item-body {
+        padding: 1.05rem 1.15rem 1.15rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .repo-item-meta {
+        font-size: 0.78rem;
+        color: #6b7280;
+        margin-bottom: 0.4rem;
+        line-height: 1.4;
+    }
+
+    .repo-item-title {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: #111827;
+        line-height: 1.4;
+        margin-bottom: 1rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .repo-item-title a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .repo-item-title a:hover {
+        color: #b72b22;
+    }
+
+    .repo-item-actions {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+    }
+
+    .btn-repo-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #111827;
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-repo-outline:hover {
+        background: #f9fafb;
+        border-color: #9ca3af;
+        color: #111827;
+    }
+
+    .btn-repo-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #ffffff;
+        background: #b72b22;
+        border: 1px solid #b72b22;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+    }
+
+    .btn-repo-primary:hover {
+        background: #991b1b;
+        border-color: #991b1b;
+        color: #ffffff;
+    }
+
+    .btn-repo-warning {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #92400e;
+        background: #fef3c7;
+        border: 1px solid #fde68a;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+    }
+
+    .btn-repo-warning:hover {
+        background: #fde68a;
+        color: #78350f;
+    }
+</style>
+@endpush
+
 @section('content')
-<div class="guru-repository-wrapper d-flex flex-column gap-4">
+<div class="d-flex flex-column gap-3">
 
     {{-- Alert Messages --}}
     @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 rounded-3 mb-0" role="alert">
-            <div class="d-flex align-items-center gap-2">
-                <i class="ti ti-circle-check fs-2 text-success"></i>
-                <div class="fw-semibold text-dark">{{ session('success') }}</div>
-            </div>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <div class="p-3 bg-success-subtle border border-success-subtle rounded-3 d-flex align-items-center gap-2">
+            <i class="ti ti-circle-check fs-2 text-success flex-shrink-0"></i>
+            <div class="fw-semibold text-dark small">{{ session('success') }}</div>
         </div>
     @endif
 
     @if(session('error'))
-        <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 rounded-3 mb-0" role="alert">
-            <div class="d-flex align-items-center gap-2">
-                <i class="ti ti-alert-triangle fs-2 text-danger"></i>
-                <div class="fw-semibold text-dark">{{ session('error') }}</div>
-            </div>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <div class="p-3 bg-danger-subtle border border-danger-subtle rounded-3 d-flex align-items-center gap-2">
+            <i class="ti ti-alert-triangle fs-2 text-danger flex-shrink-0"></i>
+            <div class="fw-semibold text-dark small">{{ session('error') }}</div>
         </div>
     @endif
 
     {{-- Page Header --}}
-    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2 pb-1">
-        <div>
-            <h1 class="page-title text-dark fw-bold mb-1" style="font-size: 1.55rem; letter-spacing: -0.02em;">
-                Repository Pembelajaran
-            </h1>
-            <p class="text-secondary small mb-0">
-                Katalog modul ajar, RPP, LKPD, dan administrasi guru terstandar Kurikulum Merdeka & K13.
-            </p>
-        </div>
-        <div class="d-flex align-items-center gap-2 flex-shrink-0">
-            <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-2 rounded-2 fw-semibold small">
-                <i class="ti ti-folders me-1"></i> Perangkat Ajar SD
-            </span>
-        </div>
+    <div>
+        <h1 class="fw-bold mb-1" style="font-size: 1.55rem; color: #111827; letter-spacing: -0.02em;">
+            Repository Pembelajaran
+        </h1>
+        <p class="mb-0" style="font-size: 0.88rem; color: #6b7280;">
+            Modul ajar, RPP, LKPD, dan administrasi guru.
+        </p>
     </div>
 
-    {{-- Filter Card (Unified Clean Layout) --}}
-    <div class="guru-filter-card">
-        {{-- Card Header: Tab Semester & Akses Terintegrasi --}}
-        <div class="guru-filter-card-header">
-            <ul class="guru-filter-nav-list">
-                <li>
-                    <a href="{{ request()->fullUrlWithQuery(['semester_id' => null, 'page' => 1]) }}"
-                       class="guru-filter-nav-btn {{ !request('semester_id') && request('akses') !== 'milik_saya' ? 'active' : '' }}">
-                        <i class="ti ti-books"></i>
-                        <span>Semua Semester</span>
-                        <span class="badge-pill-count">{{ $totalTersedia }}</span>
-                    </a>
-                </li>
-                @foreach($semesters as $sem)
-                    <li>
-                        <a href="{{ request()->fullUrlWithQuery(['semester_id' => $sem->id, 'akses' => null, 'page' => 1]) }}"
-                           class="guru-filter-nav-btn {{ request('semester_id') == $sem->id && request('akses') !== 'milik_saya' ? 'active' : '' }}">
-                            <i class="ti ti-calendar"></i>
-                            <span>{{ $sem->nama }}</span>
-                        </a>
-                    </li>
-                @endforeach
-                <li>
-                    <a href="{{ request()->fullUrlWithQuery(['akses' => request('akses') === 'milik_saya' ? null : 'milik_saya', 'page' => 1]) }}"
-                       class="guru-filter-nav-btn {{ request('akses') === 'milik_saya' ? 'active' : '' }}">
-                        <i class="ti ti-circle-check"></i>
-                        <span>Akses Saya</span>
-                        <span class="badge-pill-count">{{ $totalAksesSaya }}</span>
-                    </a>
-                </li>
-            </ul>
+    {{-- Tabs Semester & Akses --}}
+    <div class="repo-tabs">
+        <a href="{{ request()->fullUrlWithQuery(['semester_id' => null, 'akses' => null, 'page' => 1]) }}"
+           class="repo-tab-link {{ !request('semester_id') && request('akses') !== 'milik_saya' ? 'active' : '' }}">
+            Semua semester ({{ $totalTersedia }})
+        </a>
 
-            <div class="text-secondary small fw-medium d-none d-sm-block">
-                Total <strong>{{ $repositories->total() }}</strong> materi ditemukan
+        @foreach($semesters as $sem)
+            <a href="{{ request()->fullUrlWithQuery(['semester_id' => $sem->id, 'akses' => null, 'page' => 1]) }}"
+               class="repo-tab-link {{ request('semester_id') == $sem->id && request('akses') !== 'milik_saya' ? 'active' : '' }}">
+                {{ $sem->nama }}
+            </a>
+        @endforeach
+
+        <a href="{{ request()->fullUrlWithQuery(['akses' => request('akses') === 'milik_saya' ? null : 'milik_saya', 'page' => 1]) }}"
+           class="repo-tab-link {{ request('akses') === 'milik_saya' ? 'active' : '' }}">
+            Akses saya ({{ $totalAksesSaya }})
+        </a>
+    </div>
+
+    {{-- Search & Dropdown Filters --}}
+    <form method="GET" action="{{ route('guru.repository.index') }}" id="guru-repo-filter-form">
+        @if(request('akses'))
+            <input type="hidden" name="akses" value="{{ request('akses') }}">
+        @endif
+        @if(request('semester_id'))
+            <input type="hidden" name="semester_id" value="{{ request('semester_id') }}">
+        @endif
+
+        <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-6">
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ request('search') }}"
+                    class="form-control repo-filter-input"
+                    placeholder="Cari judul, topik, atau kata kunci"
+                >
+            </div>
+
+            <div class="col-6 col-md-2">
+                <select name="kelas_id" class="form-select repo-filter-select" onchange="this.form.submit()">
+                    <option value="">Semua kelas</option>
+                    @foreach($kelas as $k)
+                        <option value="{{ $k->id }}" {{ request('kelas_id') == $k->id ? 'selected' : '' }}>
+                            {{ $k->nama }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="col-6 col-md-2">
+                <select name="mata_pelajaran_id" class="form-select repo-filter-select" onchange="this.form.submit()">
+                    <option value="">Semua mapel</option>
+                    @foreach($mataPelajarans as $mapel)
+                        <option value="{{ $mapel->id }}" {{ request('mata_pelajaran_id') == $mapel->id ? 'selected' : '' }}>
+                            {{ $mapel->nama }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="col-12 col-md-2">
+                <select name="jenis_dokumen_id" class="form-select repo-filter-select" onchange="this.form.submit()">
+                    <option value="">Semua jenis</option>
+                    @foreach($jenisDokumens as $jenis)
+                        <option value="{{ $jenis->id }}" {{ request('jenis_dokumen_id') == $jenis->id ? 'selected' : '' }}>
+                            {{ $jenis->nama }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
         </div>
+    </form>
 
-        {{-- Card Body: Filter Inputs --}}
-        <div class="guru-filter-card-body">
-            <form method="GET" action="{{ route('guru.repository.index') }}" id="guru-repo-filter-form">
-                @if(request('akses'))
-                    <input type="hidden" name="akses" value="{{ request('akses') }}">
-                @endif
-                @if(request('semester_id'))
-                    <input type="hidden" name="semester_id" value="{{ request('semester_id') }}">
-                @endif
-
-                <div class="row g-2 align-items-center">
-                    {{-- Search Box --}}
-                    <div class="col-12 col-md-5">
-                        <div class="input-icon">
-                            <span class="input-icon-addon">
-                                <i class="ti ti-search text-muted"></i>
-                            </span>
-                            <input
-                                type="text"
-                                name="search"
-                                value="{{ request('search') }}"
-                                class="form-control"
-                                placeholder="Cari judul materi, topik, atau kata kunci..."
-                            >
-                        </div>
-                    </div>
-
-                    {{-- Dropdown Kelas --}}
-                    <div class="col-6 col-sm-4 col-md-2">
-                        <select name="kelas_id" class="form-select" onchange="this.form.submit()">
-                            <option value="">Semua Kelas</option>
-                            @foreach($kelas as $k)
-                                <option value="{{ $k->id }}" {{ request('kelas_id') == $k->id ? 'selected' : '' }}>
-                                    {{ $k->nama }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    {{-- Dropdown Mata Pelajaran --}}
-                    <div class="col-6 col-sm-4 col-md-3">
-                        <select name="mata_pelajaran_id" class="form-select" onchange="this.form.submit()">
-                            <option value="">Semua Mapel</option>
-                            @foreach($mataPelajarans as $mapel)
-                                <option value="{{ $mapel->id }}" {{ request('mata_pelajaran_id') == $mapel->id ? 'selected' : '' }}>
-                                    {{ $mapel->nama }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    {{-- Dropdown Jenis Dokumen --}}
-                    <div class="col-12 col-sm-4 col-md-2">
-                        <select name="jenis_dokumen_id" class="form-select" onchange="this.form.submit()">
-                            <option value="">Semua Jenis</option>
-                            @foreach($jenisDokumens as $jenis)
-                                <option value="{{ $jenis->id }}" {{ request('jenis_dokumen_id') == $jenis->id ? 'selected' : '' }}>
-                                    {{ $jenis->nama }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-
-                {{-- Pilihan Cepat Jenis Perangkat Ajar (Sesuai Kategori Standar: Sampul, ATP, Prota, Prosem, KKTP, Jurnal, Modul) --}}
-                @if($jenisDokumens->count() > 0)
-                    <div class="d-flex align-items-center gap-2 flex-wrap pt-3 mt-3 border-top">
-                        <span class="text-secondary small fw-semibold me-1">
-                            <i class="ti ti-printer me-1 text-danger"></i>Perangkat Ajar:
-                        </span>
-                        <a href="{{ request()->fullUrlWithQuery(['jenis_dokumen_id' => null, 'page' => 1]) }}"
-                           class="btn btn-sm rounded-pill px-3 {{ !request('jenis_dokumen_id') ? 'btn-danger text-white fw-semibold' : 'btn-outline-secondary' }}">
-                            Semua
-                        </a>
-                        @foreach($jenisDokumens as $jenis)
-                            <a href="{{ request()->fullUrlWithQuery(['jenis_dokumen_id' => $jenis->id, 'page' => 1]) }}"
-                               class="btn btn-sm rounded-pill px-3 {{ request('jenis_dokumen_id') == $jenis->id ? 'btn-danger text-white fw-semibold' : 'btn-outline-secondary' }}">
-                                {{ $jenis->nama }}
-                            </a>
-                        @endforeach
-                    </div>
-                @endif
-
-                {{-- Status Filter Aktif & Reset Link --}}
-                @if(request()->hasAny(['search', 'kelas_id', 'semester_id', 'mata_pelajaran_id', 'jenis_dokumen_id', 'akses']))
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 pt-3 mt-3 border-top">
-                        <div class="d-flex align-items-center gap-1.5 flex-wrap small">
-                            <span class="text-secondary fw-semibold me-1">Filter Aktif:</span>
-                            @if(request('semester_id'))
-                                @php $namaSemester = $semesters->firstWhere('id', request('semester_id'))?->nama; @endphp
-                                <span class="guru-active-chip">
-                                    <i class="ti ti-calendar me-1"></i> {{ $namaSemester }}
-                                </span>
-                            @endif
-                            @if(request('search'))
-                                <span class="guru-active-chip">
-                                    Kata Kunci: "{{ request('search') }}"
-                                </span>
-                            @endif
-                            @if(request('kelas_id'))
-                                @php $namaKelas = $kelas->firstWhere('id', request('kelas_id'))?->nama; @endphp
-                                <span class="guru-active-chip">
-                                    {{ $namaKelas }}
-                                </span>
-                            @endif
-                            @if(request('mata_pelajaran_id'))
-                                @php $namaMapel = $mataPelajarans->firstWhere('id', request('mata_pelajaran_id'))?->nama; @endphp
-                                <span class="guru-active-chip">
-                                    {{ $namaMapel }}
-                                </span>
-                            @endif
-                            @if(request('jenis_dokumen_id'))
-                                @php $namaJenis = $jenisDokumens->firstWhere('id', request('jenis_dokumen_id'))?->nama; @endphp
-                                <span class="guru-active-chip">
-                                    {{ $namaJenis }}
-                                </span>
-                            @endif
-                            @if(request('akses') === 'milik_saya')
-                                <span class="guru-active-chip">
-                                    <i class="ti ti-circle-check me-1"></i> Akses Saya
-                                </span>
-                            @endif
-                        </div>
-
-                        <a href="{{ route('guru.repository.index') }}"
-                           class="text-danger small fw-semibold text-decoration-none d-inline-flex align-items-center gap-1">
-                            <i class="ti ti-x"></i> Reset Filter
-                        </a>
-                    </div>
-                @endif
-            </form>
+    {{-- Quick Filter Pills Jenis Perangkat Ajar --}}
+    @if($jenisDokumens->count() > 0)
+        <div class="repo-pill-list">
+            <a href="{{ request()->fullUrlWithQuery(['jenis_dokumen_id' => null, 'page' => 1]) }}"
+               class="repo-pill-btn {{ !request('jenis_dokumen_id') ? 'active' : '' }}">
+                Semua
+            </a>
+            @foreach($jenisDokumens as $jenis)
+                <a href="{{ request()->fullUrlWithQuery(['jenis_dokumen_id' => $jenis->id, 'page' => 1]) }}"
+                   class="repo-pill-btn {{ request('jenis_dokumen_id') == $jenis->id ? 'active' : '' }}">
+                    {{ $jenis->nama }}
+                </a>
+            @endforeach
         </div>
+    @endif
+
+    {{-- Count & Reset --}}
+    <div class="d-flex align-items-center justify-content-between pt-1">
+        <div style="font-size: 0.84rem; color: #6b7280;">
+            {{ $repositories->total() }} materi
+        </div>
+
+        @if(request()->hasAny(['search', 'kelas_id', 'semester_id', 'mata_pelajaran_id', 'jenis_dokumen_id', 'akses']))
+            <a href="{{ route('guru.repository.index') }}"
+               class="text-danger small fw-semibold text-decoration-none d-inline-flex align-items-center gap-1">
+                <i class="ti ti-x"></i> Reset filter
+            </a>
+        @endif
     </div>
 
     {{-- Grid Materi Pembelajaran --}}
@@ -231,11 +375,11 @@
                     $formatLabel = strtoupper($ext ?: 'PDF');
                 @endphp
                 <div class="col-12 col-sm-6 col-lg-4">
-                    <div class="guru-preview-card">
-                        
-                        {{-- Card Header Cover (Tinggi Proporsional 190px) --}}
+                    <div class="repo-item-card">
+
+                        {{-- Cover Berwarna (Tetap Mempertahankan Warna & Cover Tematik) --}}
                         @if($item->sampul_url)
-                            <div class="guru-card-cover has-image">
+                            <div class="guru-card-cover has-image" style="height: 175px;">
                                 <img src="{{ $item->sampul_url }}" alt="{{ $item->judul }}" class="guru-card-img-cover">
                                 <div class="guru-card-img-overlay"></div>
                                 <div class="guru-cover-top">
@@ -243,7 +387,6 @@
                                         <i class="ti ti-file-text me-1"></i> {{ $formatLabel }}
                                     </span>
 
-                                    {{-- Status Berlangganan / Akses Badge --}}
                                     @if($item->akses === 'gratis')
                                         <span class="badge-sub-status free">
                                             <i class="ti ti-lock-open"></i> Gratis
@@ -260,14 +403,13 @@
                                 </div>
                             </div>
                         @else
-                            <div class="guru-card-cover" style="background: {{ $item->thematic_theme['gradient'] }};">
+                            <div class="guru-card-cover" style="height: 175px; background: {{ $item->thematic_theme['gradient'] }};">
                                 <div class="preview-thematic-pattern"></div>
                                 <div class="guru-cover-top">
                                     <span class="badge-doc-format {{ $formatClass }}">
                                         <i class="ti ti-file-text me-1"></i> {{ $formatLabel }}
                                     </span>
 
-                                    {{-- Status Berlangganan / Akses Badge --}}
                                     @if($item->akses === 'gratis')
                                         <span class="badge-sub-status free">
                                             <i class="ti ti-lock-open"></i> Gratis
@@ -294,69 +436,37 @@
                             </div>
                         @endif
 
-                        {{-- Card Body --}}
-                        <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
-                            <div>
-                                {{-- Meta Badges Row (Mata Pelajaran, Kelas, dan Status Langganan) --}}
-                                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                                    <span class="badge bg-danger-subtle text-danger fw-semibold px-2 py-1 rounded-pill">
-                                        {{ $item->mataPelajaran?->nama ?? 'Umum' }}
-                                    </span>
-                                    <span class="badge bg-secondary-subtle text-secondary fw-semibold px-2 py-1 rounded-pill">
-                                        {{ $item->kelas?->nama ?? 'Semua Kelas' }} &bull; {{ $item->semester?->nama ?? 'Semester 1' }}
-                                    </span>
-                                    @if($item->akses === 'gratis')
-                                        <span class="badge bg-success-subtle text-success fw-semibold px-2 py-1 rounded-pill">
-                                            <i class="ti ti-lock-open me-1"></i> Gratis
-                                        </span>
-                                    @elseif($isSubscribed)
-                                        <span class="badge bg-success-subtle text-success fw-semibold px-2 py-1 rounded-pill">
-                                            <i class="ti ti-circle-check me-1"></i> Langganan Aktif
-                                        </span>
-                                    @else
-                                        <span class="badge bg-warning-subtle text-warning-emphasis fw-semibold px-2 py-1 rounded-pill">
-                                            <i class="ti ti-lock me-1"></i> Perlu Langganan
-                                        </span>
-                                    @endif
-                                </div>
-
-                                {{-- Judul Dokumen (Besar, Bold, Bersih) --}}
-                                <h3 class="fw-bold text-dark fs-3 mb-2" style="line-height: 1.35; min-height: 2.7rem;">
-                                    <a href="{{ route('guru.repository.show', $item) }}" class="text-dark text-decoration-none hover-primary">
-                                        {{ $item->judul }}
-                                    </a>
-                                </h3>
-
-                                {{-- Deskripsi Ringkas --}}
-                                <p class="text-secondary small mb-3" style="line-height: 1.6; min-height: 2.8rem;">
-                                    {{ Str::limit($item->deskripsi ?: 'Perangkat ajar terstandarisasi untuk mendukung kegiatan belajar mengajar aktif dan terstruktur.', 95) }}
-                                </p>
+                        {{-- Card Body Minimalis & Rapi --}}
+                        <div class="repo-item-body">
+                            <div class="repo-item-meta">
+                                {{ $item->mataPelajaran?->nama ?? 'Umum' }}
+                                &middot; {{ $item->kelas?->nama ?? 'Semua Kelas' }}
+                                &middot; {{ $item->semester?->nama ?? 'Semester 1' }}
+                                &middot; {{ $formatLabel }}
                             </div>
 
-                            {{-- Footer Aksi --}}
-                            <div class="pt-3 border-top d-flex align-items-center justify-content-between mt-auto">
-                                <small class="text-muted d-flex align-items-center gap-1">
-                                    <i class="ti ti-clock"></i>
-                                    <span>{{ $item->created_at?->format('d M Y') ?? 'Terbaru' }}</span>
-                                </small>
+                            <h3 class="repo-item-title">
+                                <a href="{{ route('guru.repository.show', $item) }}">
+                                    {{ $item->judul }}
+                                </a>
+                            </h3>
 
-                                <div class="d-flex align-items-center gap-2" style="gap: 8px !important;">
-                                    @if($canAccess)
-                                        <a href="{{ route('guru.repository.show', $item) }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold">
-                                            Baca Materi
-                                        </a>
-                                        <a href="{{ route('guru.repository.show', [$item, 'print' => 1]) }}" class="btn btn-danger btn-sm rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1 shadow-xs" title="Cetak Dokumen Langsung">
-                                            <i class="ti ti-printer"></i> Cetak
-                                        </a>
-                                    @else
-                                        <a href="{{ route('guru.repository.show', $item) }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold">
-                                            Pratinjau
-                                        </a>
-                                        <a href="{{ route('guru.langganan.index') }}" class="btn btn-warning text-dark btn-sm rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1 shadow-xs">
-                                            <i class="ti ti-lock"></i> Langganan
-                                        </a>
-                                    @endif
-                                </div>
+                            <div class="repo-item-actions">
+                                @if($canAccess)
+                                    <a href="{{ route('guru.repository.show', $item) }}" class="btn-repo-outline">
+                                        Baca Materi
+                                    </a>
+                                    <a href="{{ route('guru.repository.show', [$item, 'print' => 1]) }}" class="btn-repo-primary" title="Cetak Dokumen Langsung">
+                                        <i class="ti ti-printer"></i> Cetak
+                                    </a>
+                                @else
+                                    <a href="{{ route('guru.repository.show', $item) }}" class="btn-repo-outline">
+                                        Pratinjau
+                                    </a>
+                                    <a href="{{ route('guru.langganan.index') }}" class="btn-repo-warning">
+                                        <i class="ti ti-lock"></i> Langganan
+                                    </a>
+                                @endif
                             </div>
                         </div>
 
@@ -366,26 +476,27 @@
         </div>
 
         {{-- Pagination Nav --}}
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-3">
-            <div class="text-secondary small">
-                Menampilkan <strong>{{ $repositories->firstItem() }}</strong> - <strong>{{ $repositories->lastItem() }}</strong> dari <strong>{{ $repositories->total() }}</strong> materi
+        @if($repositories->hasPages())
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-3">
+                <div style="font-size: 0.82rem; color: #6b7280;">
+                    Menampilkan {{ $repositories->firstItem() }}–{{ $repositories->lastItem() }} dari {{ $repositories->total() }} materi
+                </div>
+                <div>
+                    {{ $repositories->links() }}
+                </div>
             </div>
-            <div>
-                {{ $repositories->links() }}
-            </div>
-        </div>
+        @endif
     @else
-        {{-- Empty State (Bersih & Rapi) --}}
-        <div class="bg-white rounded-3 p-5 text-center border shadow-sm my-3">
-            <div class="avatar avatar-xl rounded-circle bg-light text-secondary mb-3 mx-auto">
-                <i class="ti ti-folder-off fs-1 text-muted"></i>
+        <div class="bg-white rounded-3 p-5 text-center border my-2">
+            <div class="avatar avatar-lg rounded-circle bg-light text-secondary mb-3 mx-auto">
+                <i class="ti ti-folder-off fs-2 text-muted"></i>
             </div>
-            <h3 class="fw-bold text-dark mb-1">Materi Tidak Ditemukan</h3>
-            <p class="text-secondary small mb-3" style="max-width: 420px; margin: 0 auto;">
+            <h3 class="fw-bold text-dark mb-1" style="font-size: 1.05rem;">Materi Tidak Ditemukan</h3>
+            <p class="text-secondary small mb-3" style="max-width: 380px; margin: 0 auto;">
                 Tidak ada dokumen yang cocok dengan filter atau kata kunci yang Anda masukkan.
             </p>
-            <a href="{{ route('guru.repository.index') }}" class="btn btn-outline-secondary rounded-pill px-4 btn-sm">
-                <i class="ti ti-refresh me-1"></i> Reset Semua Filter
+            <a href="{{ route('guru.repository.index') }}" class="btn-repo-outline d-inline-flex px-4">
+                Reset filter
             </a>
         </div>
     @endif
