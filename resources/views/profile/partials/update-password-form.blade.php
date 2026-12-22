@@ -1,48 +1,97 @@
-<section>
-    <header>
-        <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Update Password') }}
-        </h2>
+<form method="post" action="{{ route('password.update') }}" class="pf-form">
+    @csrf
+    @method('put')
 
-        <p class="mt-1 text-sm text-gray-600">
-            {{ __('Ensure your account is using a long, random password to stay secure.') }}
-        </p>
-    </header>
-
-    <form method="post" action="{{ route('password.update') }}" class="mt-6 space-y-6">
-        @csrf
-        @method('put')
-
+    <div class="d-flex flex-column gap-3">
+        {{-- Password Saat Ini --}}
         <div>
-            <x-input-label for="update_password_current_password" :value="__('Current Password')" />
-            <x-text-input id="update_password_current_password" name="current_password" type="password" class="mt-1 block w-full" autocomplete="current-password" />
-            <x-input-error :messages="$errors->updatePassword->get('current_password')" class="mt-2" />
+            <label for="update_password_current_password" class="pf-label">
+                Kata Sandi Saat Ini
+            </label>
+            <div class="pf-input-group">
+                <i class="ti ti-lock pf-input-icon"></i>
+                <input
+                    id="update_password_current_password"
+                    name="current_password"
+                    type="password"
+                    class="form-control pf-input pf-input-pw @if($errors->updatePassword->has('current_password')) is-invalid @endif"
+                    placeholder="Masukkan kata sandi saat ini"
+                    autocomplete="current-password"
+                >
+                <button type="button" class="pf-pw-toggle" data-target="update_password_current_password" aria-label="Tampilkan atau sembunyikan kata sandi">
+                    <i class="ti ti-eye"></i>
+                </button>
+            </div>
+            @foreach ($errors->updatePassword->get('current_password') as $message)
+                <div class="pf-error">{{ $message }}</div>
+            @endforeach
         </div>
 
+        {{-- Password Baru --}}
         <div>
-            <x-input-label for="update_password_password" :value="__('New Password')" />
-            <x-text-input id="update_password_password" name="password" type="password" class="mt-1 block w-full" autocomplete="new-password" />
-            <x-input-error :messages="$errors->updatePassword->get('password')" class="mt-2" />
+            <label for="update_password_password" class="pf-label">
+                Kata Sandi Baru
+            </label>
+            <div class="pf-input-group">
+                <i class="ti ti-key pf-input-icon"></i>
+                <input
+                    id="update_password_password"
+                    name="password"
+                    type="password"
+                    class="form-control pf-input pf-input-pw @if($errors->updatePassword->has('password')) is-invalid @endif"
+                    placeholder="Minimal 8 karakter"
+                    autocomplete="new-password"
+                >
+                <button type="button" class="pf-pw-toggle" data-target="update_password_password" aria-label="Tampilkan atau sembunyikan kata sandi">
+                    <i class="ti ti-eye"></i>
+                </button>
+            </div>
+            @foreach ($errors->updatePassword->get('password') as $message)
+                <div class="pf-error">{{ $message }}</div>
+            @endforeach
         </div>
 
+        {{-- Konfirmasi Password Baru --}}
         <div>
-            <x-input-label for="update_password_password_confirmation" :value="__('Confirm Password')" />
-            <x-text-input id="update_password_password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full" autocomplete="new-password" />
-            <x-input-error :messages="$errors->updatePassword->get('password_confirmation')" class="mt-2" />
+            <label for="update_password_password_confirmation" class="pf-label">
+                Konfirmasi Kata Sandi Baru
+            </label>
+            <div class="pf-input-group">
+                <i class="ti ti-shield-check pf-input-icon"></i>
+                <input
+                    id="update_password_password_confirmation"
+                    name="password_confirmation"
+                    type="password"
+                    class="form-control pf-input pf-input-pw @if($errors->updatePassword->has('password_confirmation')) is-invalid @endif"
+                    placeholder="Ulangi kata sandi baru"
+                    autocomplete="new-password"
+                >
+                <button type="button" class="pf-pw-toggle" data-target="update_password_password_confirmation" aria-label="Tampilkan atau sembunyikan kata sandi">
+                    <i class="ti ti-eye"></i>
+                </button>
+            </div>
+            @foreach ($errors->updatePassword->get('password_confirmation') as $message)
+                <div class="pf-error">{{ $message }}</div>
+            @endforeach
         </div>
 
-        <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
-
-            @if (session('status') === 'password-updated')
-                <p
-                    x-data="{ show: true }"
-                    x-show="show"
-                    x-transition
-                    x-init="setTimeout(() => show = false, 2000)"
-                    class="text-sm text-gray-600"
-                >{{ __('Saved.') }}</p>
-            @endif
+        <div class="pf-security-tip">
+            <i class="ti ti-info-circle"></i>
+            <span>Gunakan kombinasi huruf besar, huruf kecil, angka, dan simbol agar akun lebih aman.</span>
         </div>
-    </form>
-</section>
+    </div>
+
+    <div class="pf-form-footer">
+        <button type="submit" class="pf-btn-primary">
+            <i class="ti ti-lock-check"></i>
+            <span>Perbarui Kata Sandi</span>
+        </button>
+
+        @if (session('status') === 'password-updated')
+            <span class="pf-saved-pill">
+                <i class="ti ti-circle-check"></i>
+                Kata sandi diperbarui
+            </span>
+        @endif
+    </div>
+</form>

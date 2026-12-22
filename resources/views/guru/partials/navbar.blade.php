@@ -44,11 +44,17 @@
             {{-- User Profile Dropdown --}}
             <div class="dropdown">
                 <a href="#" class="guru-user-profile dropdown-toggle text-decoration-none" data-bs-toggle="dropdown" aria-expanded="false">
-                    <img
-                        src="{{ auth()->user()?->foto_url ?? asset('assets/admin/img/user.jpg') }}"
-                        alt="Foto Profil"
-                        class="guru-avatar"
-                    >
+                    @if(auth()->user()?->foto_url)
+                        <img
+                            src="{{ auth()->user()->foto_url }}"
+                            alt="Foto Profil"
+                            class="guru-avatar"
+                        >
+                    @else
+                        <span class="guru-avatar-empty" aria-label="Belum ada foto profil">
+                            <i class="ti ti-user"></i>
+                        </span>
+                    @endif
                     <div class="d-none d-md-block text-start lh-1">
                         <div class="fw-bold text-dark" style="font-size: 0.875rem;">
                             {{ auth()->user()?->nama ?? 'Al Fina' }}
