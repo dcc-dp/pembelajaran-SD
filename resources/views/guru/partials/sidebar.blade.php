@@ -53,11 +53,11 @@
                     <span>Repository</span>
                 </a>
 
-                {{-- 3. Riwayat Download --}}
+                {{-- 3. Riwayat Download
                 <a href="#" class="guru-nav-link">
                     <i class="ti ti-history"></i>
                     <span>Riwayat Download</span>
-                </a>
+                </a> --}}
 
                 {{-- 4. Langganan Saya --}}
                 <a href="{{ route('guru.langganan.index') }}" class="guru-nav-link {{ request()->routeIs('guru.langganan.*') ? 'active' : '' }}">
