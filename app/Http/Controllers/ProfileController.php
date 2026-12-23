@@ -93,6 +93,24 @@ class ProfileController extends Controller
     }
 
     /**
+     * Menghapus foto profil pengguna.
+     */
+    public function destroyPhoto(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        if ($user->foto && Storage::disk('public')->exists($user->foto)) {
+            Storage::disk('public')->delete($user->foto);
+        }
+
+        $user->foto = null;
+        $user->save();
+
+        return Redirect::route('profile.edit')
+            ->with('photo-updated', 'Foto profil berhasil dihapus.');
+    }
+
+    /**
      * Menghapus akun pengguna.
      */
     public function destroy(Request $request): RedirectResponse

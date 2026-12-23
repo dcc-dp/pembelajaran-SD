@@ -26,15 +26,29 @@ class User extends Authenticatable
     use HasFactory, Notifiable, HasRoles;
 
     /**
-     * Get avatar photo URL with fallback.
+     * Check whether the user has an uploaded profile photo.
      */
-    public function getFotoUrlAttribute(): string
+    public function getHasFotoAttribute(): bool
     {
-        if ($this->foto && \Illuminate\Support\Facades\Storage::disk('public')->exists($this->foto)) {
+        return (bool) ($this->foto && \Illuminate\Support\Facades\Storage::disk('public')->exists($this->foto));
+    }
+
+    /**
+     * Get avatar photo URL.
+     * - Returns uploaded photo URL when available.
+     * - Keeps default avatar fallback only for Super Admin; non-admin users stay empty until they upload one.
+     */
+    public function getFotoUrlAttribute(): ?string
+    {
+        if ($this->has_foto) {
             return \Illuminate\Support\Facades\Storage::url($this->foto);
         }
 
-        return asset('assets/admin/img/user.jpg');
+        if ($this->hasRole('Super Admin')) {
+            return asset('assets/admin/img/user.jpg');
+        }
+
+        return null;
     }
 
     /**
