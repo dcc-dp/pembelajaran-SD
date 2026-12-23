@@ -64,8 +64,7 @@
     {{-- Hero Card --}}
     <div class="pf-hero mb-4">
         <div class="pf-hero-banner">
-            <div class="pf-banner-orb pf-orb-1"></div>
-            <div class="pf-banner-orb pf-orb-2"></div>
+            <i class="ti ti-school pf-banner-cap" aria-hidden="true"></i>
         </div>
 
         <div class="pf-hero-body">
@@ -179,12 +178,47 @@
         </div>
     </div>
 
-    {{-- Main Content Grid --}}
-    <div class="row g-4 align-items-start">
+    {{-- Ringkasan Akun (Full-width compact strip) --}}
+    <div class="pf-card mb-4">
+        <div class="pf-card-head pf-card-head-compact">
+            <div class="pf-card-icon orange">
+                <i class="ti ti-chart-bar"></i>
+            </div>
+            <div>
+                <h3 class="pf-card-title">Ringkasan Akun</h3>
+                <p class="pf-card-desc">Aktivitas dan status keanggotaan Anda.</p>
+            </div>
+        </div>
+
+        <div class="pf-stats-grid">
+            <div class="pf-stat-box">
+                <div class="pf-stat-icon red mb-0">
+                    <i class="ti ti-download"></i>
+                </div>
+                <div>
+                    <div class="pf-stat-val">{{ number_format($totalUnduhan) }}</div>
+                    <div class="pf-stat-lbl">Total Unduhan</div>
+                </div>
+            </div>
+
+            <div class="pf-stat-box">
+                <div class="pf-stat-icon slate mb-0">
+                    <i class="ti ti-calendar-event"></i>
+                </div>
+                <div>
+                    <div class="pf-stat-val pf-stat-val-sm">{{ $joinedAt }}</div>
+                    <div class="pf-stat-lbl">Bergabung Sejak</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Main Content Grid (Balanced side-by-side) --}}
+    <div class="row g-4 align-items-stretch">
 
         {{-- Left Column: Informasi Pribadi --}}
         <div class="col-lg-7">
-            <div class="pf-card">
+            <div class="pf-card h-100">
                 <div class="pf-card-head">
                     <div class="pf-card-icon red">
                         <i class="ti ti-id"></i>
@@ -200,42 +234,9 @@
             </div>
         </div>
 
-        {{-- Right Column: Statistik & Keamanan --}}
-        <div class="col-lg-5 d-flex flex-column gap-4">
-
-            {{-- Statistik Pengajar --}}
-            <div class="pf-card">
-                <div class="pf-card-head">
-                    <div class="pf-card-icon orange">
-                        <i class="ti ti-chart-bar"></i>
-                    </div>
-                    <div>
-                        <h3 class="pf-card-title">Ringkasan Akun</h3>
-                        <p class="pf-card-desc">Aktivitas dan status keanggotaan Anda.</p>
-                    </div>
-                </div>
-
-                <div class="pf-stats-grid">
-                    <div class="pf-stat-box">
-                        <div class="pf-stat-icon red">
-                            <i class="ti ti-download"></i>
-                        </div>
-                        <div class="pf-stat-val">{{ number_format($totalUnduhan) }}</div>
-                        <div class="pf-stat-lbl">Total Unduhan</div>
-                    </div>
-
-                    <div class="pf-stat-box">
-                        <div class="pf-stat-icon slate">
-                            <i class="ti ti-calendar-event"></i>
-                        </div>
-                        <div class="pf-stat-val pf-stat-val-sm">{{ $joinedAt }}</div>
-                        <div class="pf-stat-lbl">Bergabung Sejak</div>
-                    </div>
-                </div>
-            </div>
-
-            {{-- Keamanan Akun --}}
-            <div class="pf-card">
+        {{-- Right Column: Keamanan Akun --}}
+        <div class="col-lg-5">
+            <div class="pf-card h-100">
                 <div class="pf-card-head">
                     <div class="pf-card-icon green">
                         <i class="ti ti-shield-lock"></i>
@@ -249,7 +250,6 @@
                     @include('profile.partials.update-password-form')
                 </div>
             </div>
-
         </div>
 
     </div>
@@ -324,26 +324,44 @@
     height: 124px;
     position: relative;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 2.5rem;
     background: linear-gradient(120deg, #880d14 0%, #b7131a 48%, #e11d48 100%);
 }
-.pf-banner-orb {
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.12);
-    pointer-events: none;
+
+.pf-banner-cap {
+    font-size: 4.5rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.9);
+    display: inline-block;
+    transform-origin: center bottom;
+    animation: pfCapFloat 3.6s ease-in-out infinite;
+    transition: transform 0.25s ease, color 0.25s ease;
+    filter: drop-shadow(0 6px 12px rgba(76, 5, 25, 0.25));
+    user-select: none;
+    cursor: default;
 }
-.pf-orb-1 {
-    width: 240px;
-    height: 240px;
-    top: -110px;
-    right: -40px;
+
+.pf-hero-banner:hover .pf-banner-cap {
+    color: #ffffff;
+    animation-duration: 1.8s;
 }
-.pf-orb-2 {
-    width: 150px;
-    height: 150px;
-    bottom: -85px;
-    right: 170px;
-    background: rgba(255, 255, 255, 0.08);
+
+@keyframes pfCapFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-6deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(6deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pf-banner-cap {
+        animation: none;
+    }
 }
 
 .pf-hero-body {
@@ -777,21 +795,33 @@
 }
 
 /* Stats Grid */
+.pf-card-head-compact {
+    padding-bottom: 0.9rem;
+    margin-bottom: 1rem;
+}
 .pf-stats-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
+    gap: 1rem;
 }
 .pf-stat-box {
     background: #f8fafc;
     border: 1px solid #eef2f6;
     border-radius: 15px;
-    padding: 1rem 1.05rem;
+    padding: 0.95rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
     transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .pf-stat-box:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+}
+@media (max-width: 575.98px) {
+    .pf-stats-grid {
+        grid-template-columns: 1fr;
+    }
 }
 .pf-stat-icon {
     width: 36px;
