@@ -420,7 +420,7 @@ class PaketLanggananDanRepositoryTest extends TestCase
         // Guru mengakses halaman Langganan Saya
         $resGuru = $this->actingAs($this->guru)->get(route('guru.langganan.index'));
         $resGuru->assertStatus(200);
-        $resGuru->assertSee('Bayar sekarang');
+        $resGuru->assertSee('Bayar Sekarang');
 
         // Admin mengakses halaman Data Langganan & Pembayaran
         $resAdminLangganan = $this->actingAs($this->admin)->get(route('admin.langganan.index'));

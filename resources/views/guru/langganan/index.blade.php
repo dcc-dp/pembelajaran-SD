@@ -5,38 +5,38 @@
 @push('styles')
 <style>
     /* ==========================================================================
-       Langganan Saya — Minimalist & Clean UI
+       Langganan Saya — Clean Card Layout
        ========================================================================== */
     .sub-card {
         background: #ffffff;
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
+        border: 1px solid #eef2f6;
+        border-radius: 16px;
+        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
         overflow: hidden;
     }
 
-    .sub-card-header {
-        padding: 1rem 1.35rem;
-        border-bottom: 1px solid #e5e7eb;
-        font-size: 0.95rem;
-        font-weight: 700;
-        color: #111827;
-        background: #ffffff;
+    .sub-card-pad {
+        padding: 1.4rem 1.5rem;
     }
 
-    /* Package Rows */
+    .sub-card-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 1rem;
+    }
+
+    /* Selectable Inner Package Cards */
     .paket-row {
-        padding: 1.15rem 1.35rem;
+        padding: 0.9rem 1.15rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        border-bottom: 1px solid #e5e7eb;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
         background: #ffffff;
-        transition: background-color 0.15s ease;
-    }
-
-    .paket-row:last-child {
-        border-bottom: none;
+        transition: all 0.18s ease;
     }
 
     .paket-row.is-clickable {
@@ -44,28 +44,29 @@
     }
 
     .paket-row.is-clickable:hover {
-        background: #fafafa;
+        border-color: #cbd5e1;
+        background: #fcfcfd;
     }
 
     .paket-row.is-selected {
-        background: #fdf4f3;
-        box-shadow: inset 3px 0 0 #b72b22;
+        background: #fff5f5;
+        border: 1.5px solid #c81e25;
     }
 
     .paket-row-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.2rem;
+        font-size: 1.3rem;
         flex-shrink: 0;
     }
 
     .paket-row-icon.sem1 {
         background: #fee2e2;
-        color: #b72b22;
+        color: #c81e25;
     }
 
     .paket-row-icon.sem2 {
@@ -74,24 +75,71 @@
     }
 
     .paket-row-title {
-        font-size: 0.92rem;
+        font-size: 0.95rem;
         font-weight: 700;
-        color: #111827;
-        margin-bottom: 0.2rem;
+        color: #0f172a;
+        margin-bottom: 0.18rem;
     }
 
-    .paket-row-sub {
-        font-size: 0.84rem;
-        color: #6b7280;
-        line-height: 1.45;
+    .paket-row-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .paket-row-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        display: inline-block;
+    }
+
+    .paket-class-pill {
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 0.28rem 0.75rem;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+
+    .paket-check-circle {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 1.5px solid #cbd5e1;
+        background: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: transparent;
+        font-size: 0.85rem;
+        flex-shrink: 0;
+        transition: all 0.18s ease;
+    }
+
+    .paket-row.is-selected .paket-check-circle {
+        border-color: #c81e25;
+        background: #c81e25;
+        color: #ffffff;
+    }
+
+    .paket-check-circle.is-active-done {
+        border-color: #16a34a;
+        background: #dcfce7;
+        color: #15803d;
     }
 
     .btn-minimal-outline {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 0.5rem 1rem;
-        font-size: 0.84rem;
+        padding: 0.45rem 0.95rem;
+        font-size: 0.8rem;
         font-weight: 600;
         color: #111827;
         background: #ffffff;
@@ -114,13 +162,13 @@
         align-items: center;
         justify-content: center;
         gap: 0.45rem;
-        padding: 0.72rem 1.25rem;
-        font-size: 0.875rem;
+        padding: 0.78rem 1.25rem;
+        font-size: 0.9rem;
         font-weight: 700;
         color: #ffffff;
-        background: #b72b22;
+        background: #c81e25;
         border: none;
-        border-radius: 8px;
+        border-radius: 10px;
         text-decoration: none;
         cursor: pointer;
         transition: background-color 0.15s ease;
@@ -128,7 +176,7 @@
     }
 
     .btn-minimal-primary:hover:not(:disabled) {
-        background: #991b1b;
+        background: #a9161c;
         color: #ffffff;
     }
 
@@ -137,27 +185,10 @@
         cursor: not-allowed;
     }
 
-    .paket-selected-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.3rem;
-        font-size: 0.78rem;
-        font-weight: 700;
-        color: #b72b22;
-        background: #fee2e2;
-        padding: 0.35rem 0.8rem;
-        border-radius: 999px;
-        white-space: nowrap;
-    }
-
     /* Summary Card */
-    .summary-card-body {
-        padding: 1.25rem 1.35rem;
-    }
-
     .summary-divider {
         height: 1px;
-        background: #e5e7eb;
+        background: #f1f5f9;
         margin: 0.9rem 0;
     }
 
@@ -169,24 +200,92 @@
     }
 
     .history-table thead th {
-        padding: 0.72rem 1.35rem;
-        font-size: 0.78rem;
-        font-weight: 500;
-        color: #6b7280;
-        background: #f9fafb;
-        border-bottom: 1px solid #e5e7eb;
+        padding: 0.8rem 1.5rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #64748b;
+        background: #f8fafc;
+        border-top: 1px solid #f1f5f9;
+        border-bottom: 1px solid #f1f5f9;
         text-transform: none;
         letter-spacing: 0;
         white-space: nowrap;
     }
 
     .history-table tbody td {
-        padding: 0.92rem 1.35rem;
+        padding: 0.95rem 1.5rem;
         font-size: 0.86rem;
-        color: #111827;
-        border-bottom: 1px solid #f3f4f6;
+        color: #0f172a;
+        border-bottom: 1px solid #f1f5f9;
         vertical-align: middle;
         white-space: nowrap;
+    }
+
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.24rem 0.78rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .status-pill.success {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .status-pill.warning {
+        background: #fef3c7;
+        color: #b45309;
+    }
+
+    .status-pill.danger {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    /* Clean Pagination */
+    .sub-pagination {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
+    .sub-page-btn {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 0.55rem;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        color: #334155;
+        font-size: 0.82rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: all 0.15s ease;
+    }
+
+    .sub-page-btn:hover:not(.is-disabled):not(.is-active) {
+        background: #f8fafc;
+        border-color: #cbd5e1;
+        color: #0f172a;
+    }
+
+    .sub-page-btn.is-active {
+        background: #c81e25;
+        border-color: #c81e25;
+        color: #ffffff;
+    }
+
+    .sub-page-btn.is-disabled {
+        opacity: 0.45;
+        pointer-events: none;
     }
 
     .history-table tbody tr:last-child td {
@@ -372,15 +471,12 @@
         </select>
 
         <div class="row g-4 align-items-stretch" id="form-langganan">
-            {{-- Kolom Kiri: Daftar Paket --}}
+            {{-- Kolom Kiri: Pilih Paket --}}
             <div class="col-lg-8">
-                <div class="sub-card h-100 d-flex flex-column">
-                    <div class="sub-card-header d-flex align-items-center justify-content-between">
-                        <span>Paket</span>
-                        <span class="badge bg-light text-secondary border fw-medium" style="font-size: 0.72rem;">Kelas 1–6 SD</span>
-                    </div>
+                <div class="sub-card sub-card-pad h-100 d-flex flex-column">
+                    <div class="sub-card-title">Pilih Paket</div>
 
-                    <div class="flex-grow-1 d-flex flex-column justify-content-center">
+                    <div class="d-flex flex-column gap-3 flex-grow-1 justify-content-center">
                         @foreach($semuaPaket as $p)
                             @php
                                 $canBuy = $user->canRenewSemester($p->semester_id);
@@ -389,13 +485,10 @@
                                 $isSelected = $canBuy && ($selectedPaketId == $p->id);
                                 $semNama = $p->semester?->nama ?? 'Semester';
                                 $isSem2Row = $paketSemester2 && $p->id === $paketSemester2->id;
-                                $bisaPerpanjangTgl = $latestEndPaket
-                                    ? $latestEndPaket->copy()->subDays(\App\Models\Langganan::BATAS_HARI_PERPANJANG)->translatedFormat('j M Y')
-                                    : null;
                             @endphp
 
                             <div
-                                class="paket-row flex-grow-1 {{ $canBuy ? 'is-clickable' : '' }} {{ $isSelected ? 'is-selected' : '' }}"
+                                class="paket-row {{ $canBuy ? 'is-clickable' : '' }} {{ $isSelected ? 'is-selected' : '' }}"
                                 data-paket-id="{{ $p->id }}"
                                 data-can-buy="{{ $canBuy ? '1' : '0' }}"
                                 @if($canBuy)
@@ -411,34 +504,36 @@
                                     </div>
                                     <div>
                                         <div class="paket-row-title">{{ $semNama }} · Kelas 1–6 SD</div>
-                                        <div class="paket-row-sub">
-                                            @if(! $canBuy && $latestEndPaket)
-                                                <span class="status-text-success">Aktif</span>
-                                                sampai {{ $latestEndPaket->translatedFormat('j M Y') }}.
-                                                @if($bisaPerpanjangTgl)
-                                                    Bisa diperpanjang mulai {{ $bisaPerpanjangTgl }}.
-                                                @endif
-                                            @elseif($sisaHariPaket > 0 && $sisaHariPaket <= \App\Models\Langganan::BATAS_HARI_PERPANJANG && $latestEndPaket)
-                                                <span class="status-text-warning">Aktif sampai {{ $latestEndPaket->translatedFormat('j M Y') }}</span>.
-                                                Rp {{ number_format($p->harga, 0, ',', '.') }} untuk perpanjangan {{ $p->durasi_bulan }} bulan.
-                                            @else
-                                                Belum aktif. Rp {{ number_format($p->harga, 0, ',', '.') }} untuk {{ $p->durasi_bulan }} bulan.
-                                            @endif
-                                        </div>
+                                        @if(! $canBuy && $latestEndPaket)
+                                            <div class="paket-row-status" style="color: #16a34a;">
+                                                <span class="paket-row-dot"></span>
+                                                <span>Aktif</span>
+                                                <span class="fw-normal text-secondary ms-1">(s.d {{ $latestEndPaket->translatedFormat('j M Y') }})</span>
+                                            </div>
+                                        @elseif($sisaHariPaket > 0 && $sisaHariPaket <= \App\Models\Langganan::BATAS_HARI_PERPANJANG)
+                                            <div class="paket-row-status" style="color: #d97706;">
+                                                <span class="paket-row-dot"></span>
+                                                <span>Perpanjangan H-{{ $sisaHariPaket }}</span>
+                                            </div>
+                                        @else
+                                            <div class="paket-row-status" style="color: #94a3b8;">
+                                                <span class="paket-row-dot"></span>
+                                                <span>Belum Aktif</span>
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
 
-                                <div class="flex-shrink-0">
+                                <div class="d-flex align-items-center gap-3 flex-shrink-0">
+                                    <span class="paket-class-pill d-none d-sm-inline-block">Kelas 1–6 SD</span>
+
                                     @if(! $canBuy)
-                                        <a href="{{ route('guru.repository.index', ['semester_id' => $p->semester_id]) }}" class="btn-minimal-outline">
-                                            Buka materi
+                                        <a href="{{ route('guru.repository.index', ['semester_id' => $p->semester_id]) }}" class="btn-minimal-outline" title="Buka Materi">
+                                            Buka Materi
                                         </a>
                                     @else
-                                        <span class="paket-selected-label" data-selected-label style="{{ $isSelected ? '' : 'display:none;' }}">
-                                            <i class="ti ti-check"></i> Dipilih
-                                        </span>
-                                        <span class="btn-minimal-outline" data-pick-btn style="{{ $isSelected ? 'display:none;' : '' }}">
-                                            Pilih
+                                        <span class="paket-check-circle" aria-hidden="true">
+                                            <i class="ti ti-check"></i>
                                         </span>
                                     @endif
                                 </div>
@@ -452,49 +547,46 @@
                 @enderror
             </div>
 
-            {{-- Kolom Kanan: Ringkasan --}}
+            {{-- Kolom Kanan: Ringkasan Pembayaran --}}
             <div class="col-lg-4">
-                <div class="sub-card h-100 d-flex flex-column">
-                    <div class="sub-card-header">Ringkasan</div>
+                <div class="sub-card sub-card-pad h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="sub-card-title">Ringkasan Pembayaran</div>
 
-                    <div class="summary-card-body flex-grow-1 d-flex flex-column justify-content-between">
                         @if($availablePakets->isNotEmpty())
-                            <div>
-                                <div class="d-flex align-items-center justify-content-between gap-2" style="font-size: 0.87rem;">
-                                    <span style="color: #6b7280;" id="summary-paket-label">
-                                        {{ $defaultSemLabel }}, {{ $defaultPaket?->durasi_bulan ?? 12 }} bulan
-                                    </span>
-                                    <span style="color: #374151; font-weight: 500;" id="summary-paket-subtotal">
-                                        Rp {{ number_format($defaultPaket?->harga ?? 150000, 0, ',', '.') }}
-                                    </span>
-                                </div>
-
-                                <div class="summary-divider"></div>
-
-                                <div class="d-flex align-items-center justify-content-between gap-2">
-                                    <span class="fw-bold" style="font-size: 0.95rem; color: #111827;">Total</span>
-                                    <span class="fw-bold" style="font-size: 1.12rem; color: #111827;" id="summary-paket-harga">
-                                        Rp {{ number_format($defaultPaket?->harga ?? 150000, 0, ',', '.') }}
-                                    </span>
-                                </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2" style="font-size: 0.88rem;">
+                                <span style="color: #475569;" id="summary-paket-label">
+                                    {{ $defaultSemLabel }}, {{ $defaultPaket?->durasi_bulan ?? 12 }} bulan
+                                </span>
+                                <span style="color: #0f172a; font-weight: 600;" id="summary-paket-subtotal">
+                                    Rp {{ number_format($defaultPaket?->harga ?? 150000, 0, ',', '.') }}
+                                </span>
                             </div>
 
-                            <div class="pt-3">
-                                <button type="button" id="btnBukaKonfirmasi" onclick="bukaModalKonfirmasi()" class="btn-minimal-primary w-100">
-                                    Bayar sekarang
-                                </button>
+                            <div class="summary-divider"></div>
+
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <span class="fw-bold" style="font-size: 0.98rem; color: #0f172a;">Total</span>
+                                <span class="fw-bold" style="font-size: 1.25rem; color: #0f172a; letter-spacing: -0.02em;" id="summary-paket-harga">
+                                    Rp {{ number_format($defaultPaket?->harga ?? 150000, 0, ',', '.') }}
+                                </span>
                             </div>
                         @else
-                            <div>
-                                <p class="mb-3" style="font-size: 0.85rem; color: #6b7280; line-height: 1.5;">
-                                    Semua paket semester Anda sedang aktif. Perpanjangan dibuka mulai H-7 sebelum masa aktif berakhir.
-                                </p>
-                            </div>
-                            <div>
-                                <a href="{{ route('guru.repository.index') }}" class="btn-minimal-outline w-100">
-                                    Buka materi
-                                </a>
-                            </div>
+                            <p class="mb-0" style="font-size: 0.85rem; color: #64748b; line-height: 1.55;">
+                                Semua paket semester Anda sedang aktif. Perpanjangan dibuka mulai H-7 sebelum masa aktif berakhir.
+                            </p>
+                        @endif
+                    </div>
+
+                    <div class="pt-3 mt-2">
+                        @if($availablePakets->isNotEmpty())
+                            <button type="button" id="btnBukaKonfirmasi" onclick="bukaModalKonfirmasi()" class="btn-minimal-primary w-100">
+                                Bayar Sekarang
+                            </button>
+                        @else
+                            <a href="{{ route('guru.repository.index') }}" class="btn-minimal-outline w-100 py-2">
+                                Buka Materi
+                            </a>
                         @endif
                     </div>
                 </div>
@@ -504,18 +596,20 @@
 
     {{-- Riwayat Transaksi --}}
     <div class="sub-card">
-        <div class="sub-card-header">Riwayat transaksi</div>
+        <div class="px-4 pt-4 pb-3 fw-bold" style="font-size: 1rem; color: #0f172a;">
+            Riwayat Transaksi
+        </div>
 
         <div class="table-responsive">
             <table class="history-table">
                 <thead>
                     <tr>
-                        <th>No. pesanan</th>
+                        <th>No. Pesanan</th>
                         <th>Paket</th>
-                        <th>Tanggal pesan</th>
+                        <th>Tanggal Pesan</th>
                         <th>Total</th>
                         <th>Status</th>
-                        <th class="text-end"></th>
+                        <th class="text-end">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -556,11 +650,11 @@
                             <td>{{ $totalBayarFormatted }}</td>
                             <td>
                                 @if($statusBayar === 'berhasil')
-                                    <span class="status-text-success">Berhasil</span>
+                                    <span class="status-pill success">Berhasil</span>
                                 @elseif($statusBayar === 'gagal')
-                                    <span class="status-text-danger">Gagal</span>
+                                    <span class="status-pill danger">Gagal</span>
                                 @else
-                                    <span class="status-text-warning">Menunggu</span>
+                                    <span class="status-pill warning">Menunggu</span>
                                 @endif
                             </td>
                             <td class="text-end">
@@ -575,7 +669,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center py-5" style="color: #6b7280;">
+                            <td colspan="6" class="text-center py-5" style="color: #64748b;">
                                 Belum ada riwayat transaksi.
                             </td>
                         </tr>
@@ -585,13 +679,31 @@
         </div>
 
         @if($riwayatLangganan->hasPages())
-            <div class="px-4 py-3 border-top d-flex align-items-center justify-content-between">
-                <div style="font-size: 0.8rem; color: #6b7280;">
+            <div class="px-4 py-3 border-top d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+                <div style="font-size: 0.82rem; color: #64748b;">
                     Menampilkan {{ $riwayatLangganan->firstItem() }}–{{ $riwayatLangganan->lastItem() }} dari {{ $riwayatLangganan->total() }} transaksi
                 </div>
-                <div>
-                    {{ $riwayatLangganan->links() }}
-                </div>
+
+                <nav class="sub-pagination" aria-label="Navigasi halaman transaksi">
+                    <a href="{{ $riwayatLangganan->previousPageUrl() ?? '#' }}"
+                       class="sub-page-btn {{ $riwayatLangganan->onFirstPage() ? 'is-disabled' : '' }}"
+                       aria-label="Sebelumnya">
+                        <i class="ti ti-chevron-left"></i>
+                    </a>
+
+                    @foreach($riwayatLangganan->getUrlRange(1, $riwayatLangganan->lastPage()) as $page => $url)
+                        <a href="{{ $url }}"
+                           class="sub-page-btn {{ $page === $riwayatLangganan->currentPage() ? 'is-active' : '' }}">
+                            {{ $page }}
+                        </a>
+                    @endforeach
+
+                    <a href="{{ $riwayatLangganan->nextPageUrl() ?? '#' }}"
+                       class="sub-page-btn {{ ! $riwayatLangganan->hasMorePages() ? 'is-disabled' : '' }}"
+                       aria-label="Berikutnya">
+                        <i class="ti ti-chevron-right"></i>
+                    </a>
+                </nav>
             </div>
         @endif
     </div>
